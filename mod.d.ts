@@ -1,4 +1,4 @@
-/**
+/*
 * @license Apache-2.0
 *
 * Copyright (c) 2026 The Stdlib Authors.
@@ -16,55 +16,50 @@
 * limitations under the License.
 */
 
-'use strict';
+// TypeScript Version: 4.1
+
+/// <reference types="https://cdn.jsdelivr.net/gh/stdlib-js/types@main/index.d.ts"/>
+
+import { ArrayLike } from '@stdlib/types/array';
+import { ndarray } from '@stdlib/types/ndarray';
 
 /**
-* Assign a scalar value to every element of an output ndarray.
+* Assigns a scalar value to every element of an output ndarray.
 *
-* @module @stdlib/ndarray-base-assign-scalar
+* @param arrays - array-like object containing a zero-dimensional input ndarray containing the scalar value and one output ndarray
 *
 * @example
-* var Float64Tensor0D = require( '@stdlib/ndarray-tensor0d-float64' );
 * var Float64Array = require( '@stdlib/array-float64' );
-* var assignScalar = require( '@stdlib/ndarray-base-assign-scalar' );
+* var Float64Tensor0D = require( '@stdlib/ndarray-tensor0d-float64' );
+* var ndarray = require( '@stdlib/ndarray-ctor' );
 *
 * // Create a zero-dimensional ndarray containing the scalar value:
 * var x = new Float64Tensor0D( 5.0 );
 *
 * // Create a data buffer:
-* var ybuf = new Float64Array( 12 );
+* var ybuf = new Float64Array( 4 );
 *
 * // Define the shape of the output array:
-* var shape = [ 3, 1, 2 ];
+* var shape = [ 2, 2 ];
 *
 * // Define the array strides:
-* var sy = [ 4, 4, 1 ];
+* var sy = [ 2, 1 ];
 *
 * // Define the index offset:
-* var oy = 1;
+* var oy = 0;
 *
-* // Create the output ndarray-like object:
-* var y = {
-*     'dtype': 'float64',
-*     'data': ybuf,
-*     'shape': shape,
-*     'strides': sy,
-*     'offset': oy,
-*     'order': 'row-major'
-* };
+* // Create the output ndarray:
+* var y = ndarray( 'float64', ybuf, shape, sy, oy, 'row-major' );
 *
 * // Assign the scalar value:
 * assignScalar( [ x, y ] );
 *
 * console.log( y.data );
-* // => <Float64Array>[ 0.0, 5.0, 5.0, 0.0, 0.0, 5.0, 5.0, 0.0, 0.0, 5.0, 5.0, 0.0 ]
+* // => <Float64Array>[ 5.0, 5.0, 5.0, 5.0 ]
 */
-
-// MODULES //
-
-var main = require( './main.js' );
+declare function assignScalar( arrays: ArrayLike<ndarray> ): void;
 
 
 // EXPORTS //
 
-module.exports = main;
+export = assignScalar;
